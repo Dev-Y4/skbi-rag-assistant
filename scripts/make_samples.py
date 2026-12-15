@@ -14,8 +14,10 @@ Run:  python scripts/make_samples.py
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
+from typing import List
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "samples"
@@ -205,14 +207,39 @@ def write_pdf(path: Path, text: str) -> None:
 
     styles = getSampleStyleSheet()
     story = []
-    for block in text.strip().split("\n\n"):
-        block = block.strip()
-        if not block:
-            continue
-        is_heading = len(block) < 80 and "\n" not in block
-        style = styles["Heading2"] if is_heading else styles["BodyText"]
-        story.append(Paragraph(block.replace("\n", " "), style))
-        story.append(Spacer(1, 3 * mm))
+
+    # Emit headings as their own paragraphs. If a heading is glued to the body
+    # text that follows it, pdfplumber extracts both on one line and the
+    # chunker cannot see the section boundary -- which costs citation
+    # granularity on exactly the document the demo leans on.
+    def is_heading(line: str) -> bool:
+        stripped = line.strip()
+        if not stripped or len(stripped) > 70:
+            return False
+        return bool(re.match(r"^\d+(\.\d+)*\.?\s+[A-Z]", stripped)) or (
+            stripped.isupper() and len(stripped.split()) > 1
+        )
+
+    buffer: List[str] = []
+
+    def flush() -> None:
+        if buffer:
+            body = " ".join(x.strip() for x in buffer if x.strip())
+            if body:
+                story.append(Paragraph(body, styles["BodyText"]))
+                story.append(Spacer(1, 3 * mm))
+            buffer.clear()
+
+    for raw_line in text.strip().splitlines():
+        if is_heading(raw_line):
+            flush()
+            story.append(Paragraph(raw_line.strip(), styles["Heading2"]))
+            story.append(Spacer(1, 2 * mm))
+        elif not raw_line.strip():
+            flush()
+        else:
+            buffer.append(raw_line)
+    flush()
 
     SimpleDocTemplate(str(path), pagesize=A4, title=path.stem).build(story)
 
