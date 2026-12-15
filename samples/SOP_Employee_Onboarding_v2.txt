@@ -1,0 +1,35 @@
+STANDARD OPERATING PROCEDURE - EMPLOYEE ONBOARDING
+Document reference: SOP-HR-014
+Version: 2.0
+Effective date: 03 March 2026
+
+1. Purpose
+To define the steps required to onboard a new employee from offer acceptance to the end
+of the first month.
+
+2. Pre-Joining Checks
+The People Operations team collects proof of identity, educational certificates and two
+professional references. Background verification is carried out by an external vendor and
+must be completed before the joining date. From version 2.0, a digital right-to-work
+check is also mandatory and is stored against the employee record.
+
+3. Equipment Provisioning
+IT provisions a laptop and issues credentials five working days before the joining date.
+The default allocation is a 16 GB laptop. Hardware requests above the default require
+approval from the department head.
+
+4. First Day
+The new employee attends an induction session covering company structure, the employee
+handbook, the IT acceptable use policy and the information security policy. The reporting
+manager assigns a buddy and a technical mentor.
+
+5. First Week
+The employee completes mandatory information security training and data protection
+training. The reporting manager sets objectives for the probation period.
+
+6. First Month
+A structured 30 day check-in is held between the employee, the reporting manager and a
+People Operations representative. This step did not exist in version 1.0.
+
+7. Review
+Onboarding completion is recorded in the HR system within 5 working days of joining.

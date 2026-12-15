@@ -1,0 +1,11 @@
+{
+  "_comment": "Maps each sample document to the ACL tag applied at ingest time. Access control is enforced on these tags inside the vector store, before scoring.",
+  "documents": [
+    {"file": "HR_Policy_Handbook.pdf",            "acl": "employee"},
+    {"file": "IT_Acceptable_Use_Policy.docx",     "acl": "employee"},
+    {"file": "Information_Security_Policy.txt",   "acl": "employee"},
+    {"file": "SOP_Employee_Onboarding_v1.txt",    "acl": "employee"},
+    {"file": "SOP_Employee_Onboarding_v2.txt",    "acl": "employee"},
+    {"file": "Executive_Compensation_Policy.txt", "acl": "hr_restricted"}
+  ]
+}

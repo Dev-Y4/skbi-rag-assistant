@@ -1,0 +1,22 @@
+# Core pipeline
+numpy>=1.23
+scikit-learn>=1.2          # TF-IDF fallback embedder
+torch>=2.0                 # runtime for the local embedding model
+transformers>=4.30         # all-MiniLM-L6-v2
+
+# Document parsing
+pdfplumber>=0.11           # PDF text + page numbers
+python-docx>=1.0           # DOCX paragraphs and tables
+
+# Interface
+streamlit>=1.30
+
+# Sample-corpus generation (scripts/make_samples.py only)
+reportlab>=3.6
+
+# Tests
+pytest>=7.0
+
+# No LLM SDK is required: the Gemini call is a plain HTTPS request made with
+# the standard library, which keeps the dependency surface small and avoids
+# SDK/Python-version conflicts.

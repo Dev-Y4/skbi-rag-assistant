@@ -1,0 +1,32 @@
+NORTHWIND TECHNOLOGIES - INFORMATION SECURITY POLICY
+
+1. Objective
+To protect the confidentiality, integrity and availability of Northwind Technologies
+information assets and those entrusted to us by our clients.
+
+2. Access Management
+Access to systems is granted on the principle of least privilege. Access rights are
+reviewed quarterly by the system owner and revoked within 24 hours of an employee
+leaving the organisation.
+
+3. Authentication
+Multi-factor authentication is mandatory for all remote access to company systems,
+including email, source control and the internal wiki. Passwords must be at least 14
+characters and must not be reused across systems. Credentials must never be shared,
+written down, or stored in plain text files.
+
+4. Responsibilities When Working Remotely
+Employees accessing company systems remotely are responsible for ensuring that the
+network they use is trusted, that multi-factor authentication is enabled, and that no
+company data is stored on personal devices or personal cloud accounts. Confidential
+documents must not be printed outside a company office. Any suspected security incident
+must be reported to the Information Security team immediately and no later than one hour
+after discovery.
+
+5. Data Classification
+Information is classified as Public, Internal, Confidential or Restricted. Restricted
+information may only be accessed by named individuals listed in the system of record.
+
+6. Incident Response
+The Information Security team maintains a 24x7 incident response rota. All incidents are
+logged, triaged within one hour, and reviewed at the monthly security forum.
